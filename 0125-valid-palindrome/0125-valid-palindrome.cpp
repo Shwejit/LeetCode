@@ -1,24 +1,23 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        string filtered;
-        for (char c : s) {
-            if (isalnum(c)) {
-                filtered += tolower(c);
+        int i = 0;
+        int j = s.length() - 1;
+        while (i < j) {
+            if(!isalnum(s[i])){
+                i++;
+            }
+            else if(!isalnum(s[j])){
+                j--;
+            }
+            else{
+                if(tolower(s[i])!=tolower(s[j])){
+                    return false;
+                }
+                i++;
+                j--;
             }
         }
-
-        int left = 0;
-        int right = filtered.size() - 1;
-
-        while (left < right) {
-            if (filtered[left] != filtered[right]) {
-                return false;
-            }
-            left++;
-            right--;
-        }
-
-        return true;        
+        return true;
     }
 };
