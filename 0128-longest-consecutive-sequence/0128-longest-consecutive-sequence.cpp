@@ -2,7 +2,9 @@ class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
         unordered_set<int> st;
-        int maxi=0;
+        int maxi=1;
+
+        if(nums.empty()) return 0;
 
         for(int i=0;i<nums.size();i++){
             st.insert(nums[i]);
