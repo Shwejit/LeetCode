@@ -1,25 +1,27 @@
-#include <unordered_map>
-#include <algorithm>
-using namespace std;
-
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        unordered_map<char, int> freqs;
-        int res = 0, i = 0, maxFreq = 0;
+        unordered_map<char, int> mpp;
+        int i=0;
+        int j=0;
+        int windowlen;
+        int maxwindowlen=0;
+        int maxfreq=0;
+        int changes;
+        while(j<s.size()){
+            mpp[s[j]]++;
+            maxfreq=max(maxfreq,mpp[s[j]]); 
 
-        for (int j = 0; j < s.size(); j++) {
-            freqs[s[j]]++;
-            maxFreq = max(maxFreq, freqs[s[j]]);
-
-            while ((j - i + 1) - maxFreq > k) {
-                freqs[s[i]]--;
+            windowlen=(j-i)+1;
+            changes=windowlen-maxfreq;
+            if(changes>k){
+                mpp[s[i]]--;
                 i++;
             }
-
-            res = max(res, j - i + 1);
+            maxwindowlen=max(maxwindowlen,(j-i)+1);
+            j++;
+            
         }
-
-        return res;
+        return maxwindowlen;
     }
 };
