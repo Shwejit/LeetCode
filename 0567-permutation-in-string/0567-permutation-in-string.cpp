@@ -1,32 +1,25 @@
 class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
-        unordered_map<char, int> mpp;
-        unordered_map<char, int> mpp1;
+        int n1 = s1.size(), n2 = s2.size();
+        if (n2 < n1) return false;
 
-        if(s1.length()>s2.length()){
-            return false;
-        }
-        for (int i = 0; i < s1.length(); i++) {
-            mpp[s1[i]]++;
-            mpp1[s2[i]]++;
-        }
+        vector<int> c1(26, 0), c2(26, 0);
 
-        if(mpp==mpp1){
-            return true;
+        for (int i = 0; i < n1; i++) {
+            c1[s1[i] - 'a']++;
+            c2[s2[i] - 'a']++;
         }
 
-        for(int i=s1.length();i<s2.length();i++){
-            mpp1[s2[i]]++;
-            mpp1[s2[i-s1.length()]]--;
+        if (c1 == c2) return true;
 
-            if(mpp1[s2[i-s1.length()]]==0){
-                mpp1.erase(s2[i-s1.length()]);
-            }
-            if(mpp==mpp1){
-                return true;
-            }
+        for (int i = n1; i < n2; i++) {
+            c2[s2[i] - 'a']++;
+            c2[s2[i - n1] - 'a']--;
+
+            if (c1 == c2) return true;
         }
+
         return false;
     }
 };
