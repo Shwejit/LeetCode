@@ -1,38 +1,47 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        if(s.empty() || t.empty() || s.length()<t.length()){
+        if (s.length() < t.length()) {
             return "";
         }
 
-        vector<int> map(128,0);
-        int cnt = t.length();
-        int start=0;
-        int end=0;
-        int minLen=INT_MAX;
-        int startIndx=0;
-
-        for( char c : t){
-            map[c]++;
+        unordered_map<char, int> charCount;
+        for (char ch : t) {
+            charCount[ch]++;
         }
 
-        while(end<s.length()){
-            if(map[s[end++]]-->0){
-                cnt--;
+        int targetCharsRemaining = t.length();
+        int minWindow[2] = {0, INT_MAX};
+        int startIndex = 0;
+
+        for (int endIndex = 0; endIndex < s.length(); endIndex++) {
+            char ch = s[endIndex];
+            if (charCount.find(ch) != charCount.end() && charCount[ch] > 0) {
+                targetCharsRemaining--;
             }
+            charCount[ch]--;
 
-            while(cnt==0){
-                if(end-start<minLen){
-                    startIndx=start;
-                    minLen=end-start;
+            if (targetCharsRemaining == 0) {
+                while (true) {
+                    char charAtStart = s[startIndex];
+                    if (charCount.find(charAtStart) != charCount.end() && charCount[charAtStart] == 0) {
+                        break;
+                    }
+                    charCount[charAtStart]++;
+                    startIndex++;
                 }
 
-                if(map[s[start++]]++ == 0){
-                    cnt++;
+                if (endIndex - startIndex < minWindow[1] - minWindow[0]) {
+                    minWindow[0] = startIndex;
+                    minWindow[1] = endIndex;
                 }
+
+                charCount[s[startIndex]]++;
+                targetCharsRemaining++;
+                startIndex++;
             }
         }
-        return minLen == INT_MAX? "": s.substr(startIndx, minLen);
+
+        return minWindow[1] >= s.length() ? "" : s.substr(minWindow[0], minWindow[1] - minWindow[0] + 1);        
     }
-
 };
