@@ -11,6 +11,11 @@ unordered_map<string, vector<pair<string, int>>> mpp;
     }
     
     string get(string key, int timestamp) {
+        auto it = mpp.find(key);
+        if (it == mpp.end()) {
+            return "";
+        }
+        
         int low=0;
         int high=mpp[key].size()-1;
         int mid;
